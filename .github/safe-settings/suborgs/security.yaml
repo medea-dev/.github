@@ -2,9 +2,6 @@
 suborgrepos:
   - .github
 
-suborgteams:
-  - security
-
 teams:
   - name: web-design
     permission: write

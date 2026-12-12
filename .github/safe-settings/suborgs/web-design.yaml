@@ -3,9 +3,6 @@ suborgrepos:
   - branding
   - medea.systems
 
-suborgteams:
-  - web-design
-
 teams:
   - name: web-design
     permission: maintain

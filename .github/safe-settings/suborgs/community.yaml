@@ -1,9 +1,6 @@
 ---
 suborgrepos: []
 
-suborgteams:
-  - community
-
 teams:
   - name: web-design
     permission: write
