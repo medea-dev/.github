@@ -7,10 +7,10 @@ teams:
   - name: web-design
     permission: maintain
   - name: infrastructure
-    permission: write
+    permission: push
   - name: community
-    permission: write
+    permission: push
   - name: security
-    permission: write
+    permission: push
   - name: development
-    permission: write
+    permission: push

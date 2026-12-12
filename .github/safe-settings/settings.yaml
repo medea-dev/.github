@@ -86,7 +86,16 @@ rulesets:
 
     # Only the default branch. Feature branches stay unrestricted so a PR can be
     # force-pushed and rebased freely.
+    #
+    # This is an org-level ruleset (safe-settings applies `rulesets` in
+    # settings.yaml at the org, not per repo), so it needs a repository
+    # condition. Repo overrides add their own separately named rulesets, which
+    # GitHub layers on top of this one.
     conditions:
+      repository_name:
+        include:
+          - "~ALL"
+        exclude: []
       ref_name:
         include:
           - "~DEFAULT_BRANCH"

@@ -3,12 +3,12 @@ suborgrepos: []
 
 teams:
   - name: web-design
-    permission: write
+    permission: push
   - name: infrastructure
     permission: maintain
   - name: community
-    permission: write
+    permission: push
   - name: security
-    permission: write
+    permission: push
   - name: development
-    permission: write
+    permission: push
