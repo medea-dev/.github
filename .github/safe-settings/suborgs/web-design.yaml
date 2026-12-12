@@ -1,0 +1,19 @@
+---
+suborgrepos:
+  - branding
+  - medea.systems
+
+suborgteams:
+  - web-design
+
+teams:
+  - name: web-design
+    permission: maintain
+  - name: infrastructure
+    permission: write
+  - name: community
+    permission: write
+  - name: security
+    permission: write
+  - name: development
+    permission: write

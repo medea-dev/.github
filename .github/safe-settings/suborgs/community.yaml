@@ -1,0 +1,17 @@
+---
+suborgrepos: []
+
+suborgteams:
+  - community
+
+teams:
+  - name: web-design
+    permission: write
+  - name: infrastructure
+    permission: write
+  - name: community
+    permission: maintain
+  - name: security
+    permission: write
+  - name: development
+    permission: write

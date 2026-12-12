@@ -1,0 +1,18 @@
+---
+suborgrepos:
+  - .github
+
+suborgteams:
+  - security
+
+teams:
+  - name: web-design
+    permission: write
+  - name: infrastructure
+    permission: write
+  - name: community
+    permission: write
+  - name: security
+    permission: maintain
+  - name: development
+    permission: write
