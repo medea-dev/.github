@@ -1,0 +1,94 @@
+---
+# Every repo in the org. `*` does not match dotfiles (minimatch without
+# `dot`), so `.github` is listed by name. This must stay the only suborg: a
+# repo matched by two suborgs fails the sync, so per-repo differences go in
+# repos/*.yaml, which merge into this by name.
+suborgrepos:
+  - "*"
+  - ".github"
+
+# Every team can push everywhere. A repo override raises its owning team to
+# maintain by repeating the team name with the new permission.
+teams:
+  - name: web-design
+    permission: push
+  - name: infrastructure
+    permission: push
+  - name: community
+    permission: push
+  - name: security
+    permission: push
+  - name: development
+    permission: push
+
+# The default ruleset lives here rather than in settings.yaml: safe-settings
+# applies top-level `rulesets` as org rulesets, which the free plan does not
+# have. Repo overrides merge into it by name (`main`) and rule type.
+rulesets:
+  - name: main
+    target: branch
+
+    # Active rather than evaluate: an evaluate-mode ruleset is not reported by
+    # GET /repos/{repo}/rules/branches/{branch}, so GitHub's auto-merge would not
+    # wait for the required check and Renovate would not see the strict policy
+    # that makes it keep its branches rebased. A dry run would therefore leave
+    # automerge less guarded than having no ruleset at all.
+    enforcement: active
+
+    # Only the default branch. Feature branches stay unrestricted so a PR can be
+    # force-pushed and rebased freely.
+    conditions:
+      ref_name:
+        include:
+          - "~DEFAULT_BRANCH"
+        exclude: []
+
+    # Listed in the order GitHub returns them (OrganizationAdmin, RepositoryRole,
+    # Integration) so a repo override that appends an Integration still matches
+    # the API's ordering and does not diff on every sync. Do not give
+    # OrganizationAdmin an actor_id: GitHub ignores it and stores null.
+    #
+    # No Integration bypass here by design. Renovate (the Mend Renovate app) and
+    # release-please (sticky-gecko) both work through pull requests, so neither
+    # needs to bypass anything; withholding it is what stops a future automerge
+    # setting from quietly pushing to main again. homebrew-tap is the one repo
+    # that genuinely pushes direct and adds the actor back.
+    bypass_actors:
+      # Org owners, so a broken ruleset can always be fixed by hand.
+      - actor_type: OrganizationAdmin
+        bypass_mode: always
+      # Repository admin role, same escape hatch for repo-scoped admins.
+      - actor_id: 5
+        actor_type: RepositoryRole
+        bypass_mode: always
+
+    rules:
+      # Nobody may delete the default branch.
+      - type: deletion
+
+      # No force pushes: history on the default branch only ever moves forward,
+      # so a rewrite cannot drop commits others have already pulled.
+      - type: non_fast_forward
+
+      # Every change reaches the default branch through a pull request. Approvals
+      # are set to 0 — the gate here is CI, not review, so a solo maintainer can
+      # still merge their own work while the required check does the blocking.
+      - type: pull_request
+        parameters:
+          required_approving_review_count: 0
+          dismiss_stale_reviews_on_push: false
+          require_code_owner_review: true
+          require_last_push_approval: false
+          required_review_thread_resolution: false
+          # GitHub fills these in with defaults when they are omitted, and
+          # safe-settings treats a parameter that GitHub returns but this file
+          # leaves out as a deletion, so the ruleset would be rewritten on every
+          # sync. Stating the defaults keeps it converged.
+          required_reviewers: []
+          dismissal_restriction:
+            enabled: false
+            allowed_actors: []
+          require_extra_approval_for_unattributed_changes: true
+          # Squash only, matching every repo's merge settings.
+          allowed_merge_methods:
+            - squash

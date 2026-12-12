@@ -1,4 +1,9 @@
 ---
+teams:
+  # Owning team; the rest keep push from suborgs/all.yaml.
+  - name: security
+    permission: maintain
+
 rulesets:
   - name: main
     rules:
