@@ -29,7 +29,7 @@ rulesets:
           # Under ALLGREEN a group cannot merge more entries than were built,
           # so the merge limit matches.
           max_entries_to_build: 5
-          max_entries_to_merge: 5
+          max_entries_to_merge: 1
           merge_method: SQUASH
           # Merge as soon as one entry is ready, after a short wait to let others
           # join the same group.
